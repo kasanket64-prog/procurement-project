@@ -58,3 +58,14 @@ Historical project notes reported an experimental model with 89.90% accuracy, 93
 5. Define a small, permissioned buyer pilot; reconcile each quote and eligibility result against original documents before considering any risk prediction.
 
 For another GitHub account, this public repository can be viewed and cloned without an invitation. Pushing changes still requires write access. This commit does not change repository visibility or access.
+
+
+## Engineering documentation
+
+| Resource | Purpose |
+| --- | --- |
+| [Architecture and release gates](docs/portfolio-overview.md) | Logical system architecture and validation priorities |
+| [Security policy](SECURITY.md) | Responsible vulnerability reporting |
+| [Privacy guidance](PRIVACY.md) | Responsible data handling |
+| [Contributing](CONTRIBUTING.md) | Development and review expectations |
+| [Changelog](CHANGELOG.md) | Recorded project changes |
