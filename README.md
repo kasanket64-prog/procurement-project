@@ -1,4 +1,10 @@
-# AI Supply Chain Prediction & Procurement Platform
+# ProcureAI — Procurement Decision Support
+
+ProcureAI is a prototype for supplier discovery, quotation comparison and purchasing review. It separates public-source and simulated data and keeps purchasing decisions with the buyer.
+
+[Live demo](https://procureai-platform.netlify.app/) · [Deployment guide](DEPLOYMENT_GUIDE.md) · [System overview](docs/portfolio-overview.md)
+
+**Technology:** React, TypeScript, Vite, Python, Netlify Functions
 
 Public source repository for ProcureAI, a procurement workspace for supplier discovery, comparison and quotation review.
 
