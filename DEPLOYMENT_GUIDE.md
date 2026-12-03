@@ -15,12 +15,13 @@ ProcureAI is live publicly on **Netlify** (both React frontend and `/api/*` serv
 | **Live Quotation Total API** | `POST https://procureai-platform.netlify.app/api/quotes/total` |
 | **Live Quotation Review API** | `POST https://procureai-platform.netlify.app/api/quotes/review` |
 | **Netlify Site ID** | `b42166a6-8a9a-4fff-82a8-dd647e01827a` |
-| **Netlify Deploy ID** | `6aff3c2fb7a9e52036fe5880` (`state: ready`, Node `nodejs24.x`) |
-| **Netlify Permalink** | `https://6aff3c2fb7a9e52036fe5880--procureai-platform.netlify.app/` |
+| **Netlify Deploy ID** | `6aff416f96de958bed928e57` (`state: ready`, Node `nodejs24.x`) |
+| **Netlify Permalink** | `https://6aff416f96de958bed928e57--procureai-platform.netlify.app/` |
 | **Netlify Dashboard** | `https://app.netlify.com/projects/procureai-platform` |
 
-### Verified Live HTTP Checks (`https://procureai-platform.netlify.app`)
-- `GET /` -> `200` (`<div id="root"></div>` present)
+### Verified Live HTTP & Browser Checks (`https://procureai-platform.netlify.app`)
+- `GET /` -> `200` (`<title>ProcureAI — AI-Powered Procurement Platform</title>` and `<div id="root"></div>` present)
+- `GET /favicon.svg` -> `200` (`675` bytes)
 - `GET /api/health` -> `200` (`{"status":"ok"}`)
 - `GET /api/suppliers?limit=5` -> `200` (`total=361`)
 - `GET /api/suppliers?source=public&limit=2` -> `200` (`total=248`)
@@ -29,6 +30,7 @@ ProcureAI is live publicly on **Netlify** (both React frontend and `/api/*` serv
 - `GET /api/catalog?q=bearing` -> `200` (`count=1`)
 - `GET /api/compare?id=SIM-201&id=SUP-038` -> `200` (`count=2`)
 - `GET /api/quotes/demo` -> `200` (`eligible=1`)
+- Full live browser verification completed: landing/workspace navigation, `361` supplier counts, requirement create/reopen/edit, MOQ conflict detection, grade confirmation, mixed-source compare, RFQ create/reopen/edit, quotation calculation + bundle review + intentional `400` error recovery, decision save/edit, full reload persistence, and `0` console/page errors.
 
 ---
 
@@ -99,28 +101,30 @@ Because `vite.config.ts` now builds with `base: './'` (relative asset URLs) and 
 ### Backend + Unified Host Repository
 - **Path**: `C:\Users\sanke\.gemini\antigravity\scratch\procurement-backend`
 - **GitHub Remote**: `https://github.com/kasanket64-prog/procurement-project`
-- **Active Branch**: `hosted-demo-api`
+- **Synced Branches**: `main` and `hosted-demo-api`
 - **Key Files**:
   - `ml/api.py` — Unified HTTP server serving `/api/*` endpoints and static frontend files from `static/` (`serve_static`, `filter_suppliers`, `cors_origin`, `quote_total`)
   - `ml/simulated_suppliers.py` — Integrates `dataset/suppliers.csv` + `dataset/supplier_items.csv` (`SUP-001`–`SUP-106`), scenario suppliers (`SIM-201`–`SIM-207`), and `ml/search_catalog.json` (`SIM-CAT-001`–`SIM-CAT-050`)
   - `ml/public_supplier_leads.json` — Preserved 248 public-source supplier records (UK Contracts Finder, OGL v3.0)
   - `ml/catmat_research_catalog.json` — Preserved CATMAT public procurement catalog
   - `ml/test_api.py` — 5 unit tests covering API discovery, quote totals, quote review, fixture isolation/grade matching, and combined public + simulated search/compare
-  - `render.yaml` — Render Web Service definition (`HOST=0.0.0.0`, `ALLOWED_ORIGINS=*`, `/api/health`)
-  - `static/` — Production Vite bundle (`index.html`, `favicon.png`, `robots.txt`, `assets/*`)
+  - `frontend/` — Full React + TypeScript + Vite frontend source synced into GitHub (`src/`, `public/`, `test/`, `netlify/functions/`, `vite.config.ts`, `netlify.toml`, `vercel.json`)
+  - `netlify/functions/` — Serverless Netlify Function runtime (`api.mjs` + `api-data.json`) serving `/api/*`
+  - `netlify.toml` & `render.yaml` — Platform deployment manifests
+  - `static/` — Production Vite bundle (`index.html`, `favicon.svg`, `favicon.png`, `robots.txt`, `assets/index-bf9ckSYF.js`, `assets/index-9zRO5Id7.css`)
   - `.github/workflows/deploy-pages.yml` — GitHub Pages workflow publishing `./static`
 
-### Frontend Source Repository
-- **Path**: `C:\Users\sanke\.gemini\antigravity\scratch\procureai-landing-page`
-- **Branch**: `master`
+### Frontend Source Directory (`frontend/` & Local Workspace)
+- **GitHub Path**: `frontend/` inside `kasanket64-prog/procurement-project` (`main` & `hosted-demo-api`)
+- **Local Workspace Path**: `C:\Users\sanke\.gemini\antigravity\scratch\procureai-landing-page` (`master`)
 - **Key Files**:
   - `src/Workspace.tsx` — Procurement workspace (`resolveApiBase()`, requirements, supplier discovery, comparison, RFQs, quotation total/review, decision capture, profile; `localStorage` persistence)
   - `src/discovery.ts` — Pure domain helpers (`resolveRequirement`, `extractGrade`, `productKeyword`, `evaluateSupplier`, `canCompare`, `normalizeSupplier`, `displayValue`, `nextSequentialId`, `upsertRecord`, `upsertRequirement`, `parseQuantityUnit`)
   - `src/App.tsx` — Landing + workspace shell
   - `vite.config.ts` — Configured with `base: './'` for portable static/subpath deployment
-  - `.env` — Left empty (`VITE_API_BASE_URL=`) so production builds auto-detect same-origin instead of hardcoding localhost; `.gitignore` excludes `.env` from Git
-  - `.env.example` — Documented template
-  - `test/buyer-flow.test.mjs` — 12 Node unit tests
+  - `public/favicon.svg` & `.figma/make/site.json` — ProcureAI title (`ProcureAI — AI-Powered Procurement Platform`), description, and SVG favicon
+  - `.env.example` — Documented template (local `.env` excluded via `.gitignore`)
+  - `test/buyer-flow.test.mjs` & `test/netlify-api.test.mjs` — 13 Node unit tests
 
 ---
 
@@ -131,11 +135,11 @@ Because `vite.config.ts` now builds with `base: './'` (relative asset URLs) and 
   - **Public source**: `248` (`source_label: "Public source"`, `source_type: "public"`)
   - **Simulated**: `113` (`source_label: "Simulated"`, `source_type: "simulated"`, comprising `SUP-001`–`SUP-106` + `SIM-201`–`SIM-207`)
 
-### HTTP Endpoints (`ml/api.py`)
+### HTTP Endpoints (`ml/api.py` & `netlify/functions/api.mjs`)
 | Route | Method | Behavior |
 | --- | --- | --- |
 | `/` and `/index.html` | `GET` | Serves ProcureAI React UI (`static/index.html`) |
-| `/assets/*`, `/favicon.png`, `/robots.txt` | `GET` | Serves built static assets from `static/` |
+| `/assets/*`, `/favicon.svg`, `/favicon.png`, `/robots.txt` | `GET` | Serves built static assets from `static/` |
 | `/api/health` | `GET` | Returns `{"status": "ok"}` |
 | `/api/suppliers` | `GET` | Filters full dataset (`q`, `product`, `grade`, `match`, `source`, `country`, `offset`, `limit`) |
 | `/api/catalog` | `GET` | Searches combined public CATMAT + simulated catalog (`q`) |
@@ -154,7 +158,7 @@ Because `vite.config.ts` now builds with `base: './'` (relative asset URLs) and 
 C:\Users\sanke\AppData\Local\Programs\Python\Python312\python.exe C:\Users\sanke\.gemini\antigravity\scratch\procurement-backend\ml\api.py
 
 # Optional Vite dev server (proxies API calls to http://127.0.0.1:8765 when running on port 5173)
-npm --prefix C:\Users\sanke\.gemini\antigravity\scratch\procureai-landing-page run dev -- --port 5173 --host 127.0.0.1
+npm --prefix C:\Users\sanke\.gemini\antigravity\scratch\procurement-backend\frontend run dev -- --port 5173 --host 127.0.0.1
 ```
 
 ### Rebuild & Sync Frontend Bundle into Backend `static/`
@@ -165,11 +169,7 @@ Copy-Item -Recurse -Force C:\Users\sanke\.gemini\antigravity\scratch\procureai-l
 
 ### Observed Verification Results (Current Build)
 - **TypeScript check (`tsc --noEmit`)**: Exit code `0`
-- **Frontend unit tests (`npm test`)**: **12/12 passed**
-- **Frontend production build (`npm run build`)**: Exit code `0` (`dist/index.html`, `dist/assets/index-B3-dY1SH.js`, `dist/assets/index-CIjNYwum.css`)
-- **Backend unit tests (`python -m unittest discover -s ml -p "test_*.py" -v`)**: **5/5 passed** (`0.126s`)
-- **Unified HTTP verification (`http://127.0.0.1:8765`)**:
-  - `GET /` -> `200` (`text/html; charset=utf-8`, `<div id="root"></div>` present)
-  - `GET /assets/index-B3-dY1SH.js` -> `200` (`application/javascript; charset=utf-8`)
-  - `GET /api/health` -> `200` (`{"status": "ok"}`)
-  - `GET /api/suppliers?limit=5` -> `200` (`total=361`)
+- **Frontend + Netlify Function tests (`node --test test/*.test.mjs`)**: **13/13 passed**
+- **Frontend production build (`npm run build`)**: Exit code `0` (`dist/index.html`, `dist/favicon.svg`, `dist/assets/index-bf9ckSYF.js`, `dist/assets/index-9zRO5Id7.css`)
+- **Backend unit tests (`python -m unittest discover -s ml -p "test_*.py" -v`)**: **5/5 passed**
+- **Live Netlify production deployment (`https://procureai-platform.netlify.app/`)**: Verified live (`GET /` 200 with updated title, `GET /favicon.svg` 200, `GET /api/health` 200, `GET /api/suppliers?limit=5` `total=361`, end-to-end browser verification passed with 0 console errors)

@@ -1,0 +1,14 @@
+{
+  "title": "ProcureAI — AI-Powered Procurement Platform",
+  "description": "AI-powered procurement workspace for public-source and simulated supplier discovery, specification matching, RFQ management, quotation review, and evidence-backed buying decisions.",
+  "icons": {
+    "icon": "./favicon.svg"
+  },
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

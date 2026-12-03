@@ -2,6 +2,20 @@
 
 Public source repository for ProcureAI, a procurement workspace for supplier discovery, comparison and quotation review.
 
+## Live Deployment & Quick Start
+
+- **Live Website (Netlify):** https://procureai-platform.netlify.app/
+- **Live API Health:** https://procureai-platform.netlify.app/api/health
+- **Full Deployment Guide:** [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md)
+
+### Project Structure & Commands
+- `frontend/`: React + TypeScript + Vite procurement application (`src/`, `public/`, `test/`, `vite.config.ts`)
+- `static/`: Prebuilt production frontend assets served directly by `ml/api.py`, GitHub Pages, or Netlify
+- `netlify/functions/`: Serverless Netlify Functions runtime (`api.mjs` + `api-data.json`) serving `/api/*`
+- `ml/api.py`: Python HTTP server serving `/api/*` endpoints and `static/`
+- **Run Python backend tests (`5/5`):** `python -m unittest discover -s ml -p "test_*.py" -v`
+- **Run frontend & Netlify Function tests (`13/13`):** `node --test frontend/test/*.test.mjs`
+
 Download [the self-contained website](ml/procurement_platform.html) and open it in a browser. See the [frontend and wireframe brief](docs/frontend-wireframes.md) for the planned design and buyer journey.
 
 **Status (13 November 2026): prototype.** The main branch contains procurement datasets, Python analysis and matching modules, an offline HTML demo, and a separately documented real-quotation pilot. This repository snapshot does not establish production readiness or validation against real buyer outcomes.
