@@ -1,20 +1,39 @@
-# ProcureAI: engineering overview
+# Architecture
 
-## Logical architecture
-
-This diagram summarizes the documented system, not a verified runtime trace.
+ProcureAI is a decision-support prototype with two alternative API runtimes.
 
 ```mermaid
 flowchart LR
-  A[Buyer workspace] --> B[API]
-  B --> C[Supplier matching]
-  B --> D[Quotation review]
-  C --> E[Public and simulated datasets]
-  D --> F[Human purchasing decision]
+    UI[React buyer workspace] --> API{API deployment}
+    API --> PY[Local Python HTTP API]
+    API --> NF[Netlify Functions]
+    PY --> DATA[(Public and simulated records)]
+    NF --> SNAP[(Bundled data snapshot)]
+    PY --> Q[Quote evaluation]
+    NF --> Q
+    Q --> R[Buyer review]
 ```
 
-## Roadmap and release gates
+## Component responsibilities
 
-Reproduce backend and frontend tests; validate deployment; reconcile authorized quotes; evaluate model leakage and recall.
+| Component | Responsibility |
+| --- | --- |
+| frontend/src/Workspace.tsx | Buyer workspace |
+| frontend/src/discovery.ts | Supplier normalization, evidence matching and comparison selection |
+| ml/api.py | Local HTTP API, supplier/catalog loading and quote totals |
+| netlify/functions/api.mjs | Alternative hosted API and decimal arithmetic |
+| ml/real_procurement.py | Local quotation evaluation |
+| ml/quotation_schema.py | Quotation record contract; integration is not assumed |
+| dataset/ | Procurement records and source samples |
 
-Before releasing, record the exact commit, environment, test commands and actual results; review dependency and asset licenses; verify clean installation; capture authentic redacted screenshots or a demonstration; document remaining limitations. Do not claim production readiness without evidence.
+## Data and decision boundaries
+
+Public records and simulated suppliers are distinct provenance categories. Missing freight, tax or other costs must not silently become zero; the total is withheld when costs are unknown. Evidence matching is not supplier certification. A buyer must review the underlying quotation and make the purchasing decision.
+
+## Deployment and verification
+
+The Python and Netlify APIs are alternatives, not successive services. See [deployment guide](../DEPLOYMENT_GUIDE.md). Run the backend and frontend test commands in the README, and compare both API runtimes on identical fixtures. Reproduce model metrics with chronological, leakage-safe evaluation before relying on predictions. No new test or production validation is claimed by this document.
+
+## Release gates
+
+Review data rights, verify clean installation and deployment health, reconcile permissioned quotes against source documents, and record actual test results and limitations before releasing.
