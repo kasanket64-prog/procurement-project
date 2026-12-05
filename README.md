@@ -1,4 +1,10 @@
-# AI Supply Chain Prediction & Procurement Platform
+# (Project) ProcureAI — Procurement Intelligence
+
+ProcureAI is a prototype for supplier discovery, quotation comparison and purchasing review. It separates public-source and simulated data and keeps purchasing decisions with the buyer.
+
+[Live demo](https://procureai-platform.netlify.app/) · [Deployment guide](DEPLOYMENT_GUIDE.md) · [System overview](docs/portfolio-overview.md)
+
+**Technology:** React, TypeScript, Vite, Python, Netlify Functions
 
 Public source repository for ProcureAI, a procurement workspace for supplier discovery, comparison and quotation review.
 
@@ -58,3 +64,15 @@ Historical project notes reported an experimental model with 89.90% accuracy, 93
 5. Define a small, permissioned buyer pilot; reconcile each quote and eligibility result against original documents before considering any risk prediction.
 
 For another GitHub account, this public repository can be viewed and cloned without an invitation. Pushing changes still requires write access. This commit does not change repository visibility or access.
+
+
+## Engineering documentation
+
+| Resource | Purpose |
+| --- | --- |
+| [Architecture and release gates](docs/portfolio-overview.md) | Logical system architecture and validation priorities |
+| [Evaluation and reproducibility](docs/evaluation.md) | Test commands, evaluation methods and evidence requirements |
+| [Security policy](SECURITY.md) | Responsible vulnerability reporting |
+| [Privacy guidance](PRIVACY.md) | Responsible data handling |
+| [Contributing](CONTRIBUTING.md) | Development and review expectations |
+| [Changelog](CHANGELOG.md) | Recorded project changes |
