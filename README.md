@@ -1,5 +1,7 @@
 # (Project) ProcureAI — Procurement Intelligence
 
+[![CI](https://github.com/kasanket64-prog/procurement-project/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kasanket64-prog/procurement-project/actions/workflows/ci.yml) [![Dependency audit](https://github.com/kasanket64-prog/procurement-project/actions/workflows/dependency-audit.yml/badge.svg?branch=main)](https://github.com/kasanket64-prog/procurement-project/actions/workflows/dependency-audit.yml)
+
 ProcureAI is a prototype for supplier discovery, quotation comparison and purchasing review. It separates public-source and simulated data and keeps purchasing decisions with the buyer.
 
 [Live demo](https://procureai-platform.netlify.app/) · [Deployment guide](DEPLOYMENT_GUIDE.md) · [System overview](docs/portfolio-overview.md)
