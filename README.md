@@ -1,4 +1,4 @@
-# ProcureAI — Procurement Decision Support
+# (Project) ProcureAI — Procurement Intelligence
 
 ProcureAI is a prototype for supplier discovery, quotation comparison and purchasing review. It separates public-source and simulated data and keeps purchasing decisions with the buyer.
 
