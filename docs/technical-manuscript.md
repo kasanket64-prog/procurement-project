@@ -12,6 +12,15 @@ The problem addressed is comparison of purchasing alternatives when product elig
 
 The problem addressed is comparison of purchasing alternatives when product eligibility, commercial terms and costs are incomplete. The prototype separates discovery evidence from a documented purchasing decision. The objective is to document the implemented software architecture and establish a reproducible evaluation protocol, not to assert independently demonstrated real-world effectiveness.
 
+### Related research — selected references
+
+De Boer, Labro and Morlacchi (2001) review decision methods for supplier selection. Their framing motivates separating requirement definition, qualification and selection rather than treating the lowest price as sufficient. ProcureAI implements a narrower evidence-aware cost comparison; it does not claim to reproduce their reviewed methods. Saito and Rehmsmeier (2015) explain the value of precision-recall analysis on imbalanced classification tasks, motivating future risk-model evaluation beyond accuracy.
+
+- de Boer, L., Labro, E., & Morlacchi, P. (2001). A review of methods supporting supplier selection. https://doi.org/10.1016/S0969-7012(00)00028-9
+- Saito, T., & Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. https://doi.org/10.1371/journal.pone.0118432
+
+This is a focused background discussion, not a systematic literature review.
+
 ## 2. System design and implementation
 
 A React/TypeScript workspace uses either a Python HTTP API or Netlify Functions. Public-source and simulated supplier records have explicit labels. A separate local engine evaluates documented quotations using exact decimal arithmetic, identity and quantity checks, currency and expiry constraints.
@@ -75,4 +84,4 @@ The project provides a prototype and a basis for further evaluation. Its softwar
 - [docs/portfolio-overview.md](https://github.com/kasanket64-prog/procurement-project/blob/main/docs/portfolio-overview.md)
 - [ml/test_api.py](https://github.com/kasanket64-prog/procurement-project/blob/main/ml/test_api.py)
 
-These are project sources, not an external literature review. Pin references to the archived revision and add verified scholarly sources before submitting a research manuscript. See the repository's release preparation checklist for author, rights, privacy and archive review. DOI and license remain pending.
+These are project sources, distinct from the selected scholarly references above. Pin repository references to the archived revision before submission. See the repository's release preparation checklist for author, rights, privacy and archive review. DOI and license remain pending.
