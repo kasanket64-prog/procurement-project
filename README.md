@@ -1,5 +1,9 @@
 # (Project) ProcureAI — Procurement Intelligence
 
+[![README views](https://hits.sh/github.com/kasanket64-prog/procurement-project.svg?label=README%20views)](https://hits.sh/github.com/kasanket64-prog/procurement-project/)
+
+<sub>Third-party README hit counter; not GitHub unique visitors or historical traffic.</sub>
+
 [![Engineering checks](https://github.com/kasanket64-prog/procurement-project/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kasanket64-prog/procurement-project/actions/workflows/ci.yml)
 [![Dependency audit](https://github.com/kasanket64-prog/procurement-project/actions/workflows/dependency-audit.yml/badge.svg?branch=main)](https://github.com/kasanket64-prog/procurement-project/actions/workflows/dependency-audit.yml)
 
