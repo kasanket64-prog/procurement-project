@@ -8,6 +8,51 @@ ProcureAI is a prototype for supplier discovery, quotation comparison and purcha
 
 Public source repository for ProcureAI, a procurement workspace for supplier discovery, comparison and quotation review.
 
+
+## Procurement workflow
+
+The central problem is that supplier lists and quoted unit prices do not provide enough evidence to make a purchasing decision. Freight, taxes, minimum order quantities and missing terms can change the comparison.
+
+```mermaid
+flowchart LR
+    A[Buyer requirement] --> B[Supplier discovery]
+    B --> C[Evidence review]
+    C --> D[Quotation comparison]
+    D --> E{Required costs known?}
+    E -->|Yes| F[Comparable landed cost]
+    E -->|No| G[Request clarification]
+    F --> H[Buyer decision]
+    G --> H
+```
+
+| Capability | Scope |
+| --- | --- |
+| Supplier discovery | Search and normalize supplier/catalog records with explicit provenance |
+| Comparison | Review eligible alternatives using documented quotation terms |
+| Cost analysis | Distinguish known totals from incomplete cost information |
+| Risk research | Experimental modeling; not a validated operational risk score |
+| Real quotation pilot | Separate local workflow using buyer-reviewed source documents |
+
+## System design
+
+The React workspace communicates with either the Python HTTP API or the hosted Netlify Functions runtime. These are alternative backends, not successive processing stages.
+
+```mermaid
+flowchart LR
+    UI[React buyer workspace] --> API{Runtime}
+    API --> P[Python HTTP API]
+    API --> N[Netlify Functions]
+    P --> D[(Supplier and catalog records)]
+    N --> S[(Bundled snapshot)]
+    P --> R[Quote evaluation]
+    N --> R
+    R --> H[Human review]
+```
+
+## Evidence and reproducibility
+
+The [evaluation protocol](docs/evaluation.md) defines separate checks for quote arithmetic, missing cost handling, supplier relevance, API parity and leakage-safe model assessment. Public procurement records are not supplier quotations; synthetic records must not be counted as real commercial evidence. CI results can be inspected in [Actions](https://github.com/kasanket64-prog/procurement-project/actions). Real buyer outcomes, current hosted availability and model generalization are not established by those checks.
+
 ## Live Deployment & Quick Start
 
 - **Live Website (Netlify):** https://procureai-platform.netlify.app/
