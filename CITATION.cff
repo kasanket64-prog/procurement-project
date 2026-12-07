@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the repository or the corresponding archived release."
+title: "ProcureAI — Procurement Intelligence"
+type: software
+authors:
+  - name: "ProcureAI contributors"
+repository-code: "https://github.com/kasanket64-prog/procurement-project"
+url: "https://procureai-platform.netlify.app/"
+abstract: "A procurement decision-support prototype for supplier discovery, documented quotation comparison, and buyer review. Operational supplier-risk predictions and real buyer outcomes remain unvalidated."
+keywords:
+  - procurement
+  - decision support
+  - supplier discovery
+  - quotation comparison
