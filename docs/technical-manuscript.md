@@ -20,6 +20,41 @@ A React/TypeScript workspace uses either a Python HTTP API or Netlify Functions.
 
 The repository's API tests exercise pagination, grade matching, fixture isolation, provenance, quotation totals and rejection of unauthorized purchasing. In an illustrative 100-unit comparison, INR 100 per unit plus INR 1,500 freight yields INR 11,500; INR 108 with included freight yields INR 10,800. Unknown freight prevents a complete total. These are fixture expectations, not measured commercial savings.
 
+### 3.1 Test design and expected outcomes
+
+The Python HTTP tests use an in-memory socket abstraction rather than opening a network port. This isolates routing, request parsing and JSON serialization from hosting and network availability.
+
+| Test method | Assertions exercised |
+| --- | --- |
+| test_discovery | Health, pagination, absent search term, invalid limit, supplier comparison and catalog lookup |
+| test_totals | Four quotation arithmetic cases, including unknown freight |
+| test_review | Reject synthetic demo submitted as real; exercise a permission-declared fixture; never authorize purchase |
+| test_fixture_isolation_and_grade_filtering | Exclude test-only suppliers from discovery; validate pagination and confirmed/unconfirmed grade evidence |
+| test_public_and_simulated_integration | Separate provenance labels, reject invalid source filter, mixed-source comparison and catalog search |
+
+The test fixture temporarily declares permission to exercise the input contract. It is not evidence of a real buyer or genuine permission.
+
+### 3.2 Controlled quotation arithmetic
+
+Quantity is 100 in each fixture; tax and other charges are zero in the test inputs.
+
+| Unit price (INR) | Freight (INR) | Expected total (INR) |
+| ---: | ---: | ---: |
+| 100 | 1,500 | 11,500 |
+| 108 | 0 | 10,800 |
+| 100 | 500 | 10,500 |
+| 100 | Unknown | Unavailable |
+
+These are assertions in the source code, not newly observed execution results. The first two cases demonstrate a cost difference of INR 700 despite the second unit price being higher. The fourth case prevents an incomplete quote from being treated as cheaper.
+
+### 3.3 Dataset boundary
+
+The integration test expects 248 public-source supplier records and 113 simulated records, totaling 361. It verifies provenance labels separately and checks that split shaft/bearing evidence does not qualify as confirmed bearing-grade evidence. The counts are fixture assertions, not an independently verified live inventory or a count of qualified real suppliers.
+
+### 3.4 Reproducibility environment
+
+The existing CI workflow specifies Ubuntu, Python 3.12 and Node.js 22. It executes the Python test discovery command, frontend/serverless Node tests, npm ci and the frontend production build. A successful workflow establishes only the scope of those checks. Record the exact commit and run URL for every reported outcome.
+
 ## 4. Evaluation methodology
 
 Compare independently calculated quote totals, test missing-cost cases, replay equivalent fixtures across runtimes and independently label supplier matches. Evaluate any future risk model using chronological holdouts, leakage checks, recall and calibration.
